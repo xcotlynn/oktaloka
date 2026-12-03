@@ -3,469 +3,442 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oktaloka — Katalog Modul Matematika oleh xcotlynn</title>
+  <title>Oktaloka — Modul Belajar Matematika oleh xcotlynn</title>
   <link rel="icon" href="logo.png" type="image/png">
   <style>
     :root {
-      --bg-page: #ffffff;
-      --bg-hover: #f1f3f4;
-      --text-primary: #202124;
-      --text-secondary: #5f6368;
-      --border-light: #dadce0;
-      --accent-blue: #01875f; /* Hijau-biru khas Google Play Books */
-      --accent-blue-hover: #016e4d;
-      --accent-tint: #e6f4ea;
+      --bg-charcoal: #131216;
+      --bg-card: #1c1a21;
+      --bg-card-hover: #24212b;
+      --bg-card-muted: #17161b;
+      --dusty-purple: #9b7ea8;
+      --dusty-purple-dim: rgba(155, 126, 168, 0.14);
+      --border-purple: #382e40;
+      --text-white: #f5f3f7;
+      --text-muted: #b0a6b8;
+      --text-dim: #797082;
+      --gold: #d4af37;
+      --gold-hover: #e3c14d;
+      --gold-glow: rgba(212, 175, 55, 0.22);
     }
 
     * { box-sizing: border-box; }
 
     body {
-      font-family: 'Google Sans', Roboto, system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      margin: 0;
-      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-charcoal);
+      background-image: radial-gradient(circle at 50% 0%, #2a2133 0%, var(--bg-charcoal) 65%);
+      color: var(--text-white);
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 52px 24px 48px;
       line-height: 1.5;
+      min-height: 100vh;
     }
 
-    /* Top Navigation Bar ala Google Play */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-light);
-      padding: 0 24px;
-    }
-
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-
-    .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-    }
-
-    .brand-name {
-      font-size: 1.35rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--text-secondary);
-    }
-
-    .brand-name strong {
-      color: var(--text-primary);
-    }
-
-    .nav-tabs {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      height: 100%;
-    }
-
-    .nav-tab {
-      display: flex;
-      align-items: center;
-      height: 100%;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      text-decoration: none;
-      border-bottom: 3px solid transparent;
-      transition: color 0.15s;
-    }
-
-    .nav-tab:hover {
-      color: var(--text-primary);
-    }
-
-    .nav-tab.active {
-      color: var(--accent-blue);
-      border-bottom-color: var(--accent-blue);
-      font-weight: 600;
-    }
-
-    .author-chip {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      background: #f8f9fa;
-      border: 1px solid var(--border-light);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    /* Kontainer Utama */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 32px 24px 64px;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 20px;
-    }
-
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin: 0;
-      color: var(--text-primary);
-    }
-
-    .section-sub {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      margin: 4px 0 0;
-    }
-
-    /* Grid 3 Kolom ala Chart Google Play Books */
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px 20px;
+    header {
+      text-align: center;
       margin-bottom: 48px;
     }
 
-    .book-item {
+    .logo-wrap {
+      display: inline-flex;
+      padding: 12px;
+      border-radius: 24px;
+      background: rgba(155, 126, 168, 0.08);
+      border: 1px solid var(--border-purple);
+      box-shadow: 0 0 30px var(--gold-glow);
+      margin-bottom: 16px;
+    }
+
+    header img {
+      width: 72px;
+      height: 72px;
+      display: block;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-white);
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    .subtitle strong {
+      color: var(--text-white);
+      font-weight: 600;
+    }
+
+    .badge-count {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--dusty-purple);
+      background: var(--dusty-purple-dim);
+      border: 1px solid var(--border-purple);
+      border-radius: 999px;
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dusty-purple);
+      margin: 40px 0 16px;
+    }
+
+    /* Grid 3 Kolom ala Google Play Books */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .book-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-purple);
+      border-radius: 16px;
+      padding: 16px;
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      padding: 14px;
-      border-radius: 12px;
       text-decoration: none;
       color: inherit;
-      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .book-item:hover {
-      background-color: var(--bg-hover);
+    .book-card:hover {
+      transform: translateY(-2px);
+      background-color: var(--bg-card-hover);
+      border-color: var(--gold);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 16px var(--gold-glow);
     }
 
-    .book-item.is-wip {
-      opacity: 0.78;
+    .book-card.wip {
+      background-color: var(--bg-card-muted);
+      border-style: dashed;
       cursor: default;
     }
 
-    .book-item.is-wip:hover {
-      background-color: #f8f9fa;
+    .book-card.wip:hover {
+      transform: none;
+      border-color: var(--dusty-purple);
+      box-shadow: none;
     }
 
     .rank-num {
-      width: 20px;
-      padding-top: 36px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      padding-top: 42px;
+      width: 14px;
       text-align: center;
       flex-shrink: 0;
     }
 
-    /* Sampul Buku Vertikal Rasio 2:3 */
-    .book-cover {
-      width: 78px;
-      height: 114px;
-      border-radius: 6px;
+    /* Bingkai Cover Vertikal Rasio Buku (2:3) */
+    .cover-box {
+      width: 82px;
+      height: 118px;
+      border-radius: 8px;
+      border: 1px solid var(--border-purple);
+      background: linear-gradient(155deg, #272130 0%, #16141b 100%);
       flex-shrink: 0;
-      padding: 10px 8px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18), inset 3px 0 6px rgba(255, 255, 255, 0.18);
-      position: relative;
-      overflow: hidden;
+      padding: 10px 8px;
     }
 
-    .book-cover::after {
+    /* Garis jilid buku di sisi kiri cover */
+    .cover-box::after {
       content: "";
       position: absolute;
       left: 5px;
       top: 0;
       bottom: 0;
       width: 1px;
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
     }
 
-    .cover-code {
-      font-size: 0.62rem;
+    .cover-box canvas,
+    .cover-box img.cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-fallback-code {
+      font-size: 0.6rem;
       font-weight: 700;
       letter-spacing: 0.06em;
-      opacity: 0.9;
+      color: var(--gold);
     }
 
-    .cover-title {
-      font-size: 0.76rem;
+    .cover-fallback-title {
+      font-size: 0.75rem;
       font-weight: 700;
       line-height: 1.2;
+      color: var(--text-white);
     }
 
-    .cover-footer {
-      font-size: 0.56rem;
-      opacity: 0.85;
-      letter-spacing: 0.03em;
+    .cover-fallback-brand {
+      font-size: 0.55rem;
+      letter-spacing: 0.05em;
+      color: var(--dusty-purple);
     }
 
-    /* Variasi Warna Sampul Buku */
-    .cov-calc { background: linear-gradient(145deg, #0d47a1, #1976d2); }
-    .cov-ankom { background: linear-gradient(145deg, #4a148c, #7b1fa2); }
-    .cov-stok { background: linear-gradient(145deg, #004d40, #00897b); }
-    .cov-mod { background: linear-gradient(145deg, #37474f, #607d8b); }
-    .cov-opt { background: linear-gradient(145deg, #bf360c, #e64a19); }
-    .cov-stat { background: linear-gradient(145deg, #1b5e20, #388e3c); }
-
-    /* Info Teks di Sebelah Kanan Sampul */
-    .book-meta {
+    /* Detail Teks di Sebelah Kanan Cover */
+    .book-info {
       display: flex;
       flex-direction: column;
       min-width: 0;
       flex: 1;
+      height: 118px;
     }
 
-    .book-title {
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      margin: 0 0 3px;
-      line-height: 1.3;
+    .course-code {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--dusty-purple);
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
     }
 
-    .book-author {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin: 0 0 2px;
-    }
-
-    .book-desc {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin: 0 0 8px;
+    .book-info h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-white);
+      line-height: 1.25;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      line-height: 1.35;
     }
 
-    .book-status-row {
+    .book-info p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-footer {
+      margin-top: auto;
+      padding-top: 6px;
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.8rem;
-      margin-top: auto;
     }
 
-    .badge-free {
-      color: var(--accent-blue);
+    .status-ready {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #131216;
+      background-color: var(--gold);
+      padding: 3px 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px var(--gold-glow);
+    }
+
+    .status-wip {
+      font-size: 0.7rem;
       font-weight: 600;
-      background: var(--accent-tint);
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 0.75rem;
+      color: var(--dusty-purple);
+      background: var(--dusty-purple-dim);
+      border: 1px solid var(--border-purple);
+      padding: 2px 9px;
+      border-radius: 6px;
     }
 
-    .badge-soon {
-      color: var(--text-secondary);
-      background: #f1f3f4;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 0.75rem;
-    }
-
-    .rating-text {
-      color: var(--text-secondary);
-      font-size: 0.76rem;
+    .status-plan {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-purple);
+      padding: 2px 9px;
+      border-radius: 6px;
     }
 
     footer {
-      border-top: 1px solid var(--border-light);
-      padding: 24px;
       text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-purple);
+      font-size: 0.9rem;
+      color: var(--text-muted);
     }
 
     footer a {
-      color: var(--accent-blue);
+      color: var(--gold);
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     footer a:hover {
       text-decoration: underline;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 920px) {
       .books-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 600px) {
       .books-grid { grid-template-columns: 1fr; }
-      .nav-tabs { display: none; }
     }
   </style>
 </head>
 <body>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#" class="brand">
-        <img src="logo.png" alt="Logo Oktaloka">
-        <span class="brand-name"><strong>Oktaloka</strong> Modul</span>
-      </a>
-
-      <nav class="nav-tabs">
-        <a href="#modul-utama" class="nav-tab active">Modul Kuliah</a>
-        <a href="#rencana-modul" class="nav-tab">Rencana Rilis</a>
-      </nav>
-
-      <span class="author-chip">oleh <strong>xcotlynn</strong></span>
+  <header>
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Logo Oktaloka">
     </div>
+    <h1>Oktaloka<span>.</span></h1>
+    <p class="subtitle">Kumpulan Modul Belajar & Catatan Kuliah oleh <strong>xcotlynn</strong></p>
+    <div class="badge-count">1 Rilis • 2 Dalam Penyusunan</div>
   </header>
 
-  <main class="container">
-    <div class="section-header" id="modul-utama">
-      <div>
-        <h1 class="section-title">Modul Matematika Teratas</h1>
-        <p class="section-sub">Catatan kuliah dan diktat pembelajaran • 1 Tersedia, 2 Dalam Penyusunan</p>
-      </div>
-    </div>
+  <main>
+    <div class="section-label">Modul Utama</div>
 
     <div class="books-grid">
-      <!-- Item 1: Tersedia -->
-      <a class="book-item" href="kalkulus-2.pdf" target="_blank">
+      <!-- 1. Kalkulus II -->
+      <a class="book-card" href="kalkulus-2.pdf" target="_blank">
         <span class="rank-num">1</span>
-        <div class="book-cover cov-calc">
-          <span class="cover-code">MAT1352</span>
-          <span class="cover-title">Kalkulus II</span>
-          <span class="cover-footer">OKTALOKA</span>
+        <div class="cover-box" data-pdf="kalkulus-2.pdf">
+          <span class="cover-fallback-code">MAT1352</span>
+          <span class="cover-fallback-title">Kalkulus II</span>
+          <span class="cover-fallback-brand">OKTALOKA</span>
         </div>
-        <div class="book-meta">
-          <h2 class="book-title">Kalkulus II</h2>
-          <p class="book-author">xcotlynn • MAT1352</p>
-          <p class="book-desc">Irisan Kerucut, Kurva Parametrik, Koordinat Polar, Dimensi Tiga, Koordinat Silinder & Bola.</p>
-          <div class="book-status-row">
-            <span class="rating-text">PDF ★</span>
-            <span class="badge-free">Baca Gratis</span>
+        <div class="book-info">
+          <span class="course-code">MAT1352</span>
+          <h3>Kalkulus II</h3>
+          <p>Irisan Kerucut, Kurva Parametrik, Koordinat Polar, Dimensi Tiga, Koordinat Silinder & Bola.</p>
+          <div class="book-footer">
+            <span class="status-ready">Buka PDF →</span>
           </div>
         </div>
       </a>
 
-      <!-- Item 2: Dalam Penyusunan -->
-      <div class="book-item is-wip">
+      <!-- 2. Analisis Kompleks -->
+      <div class="book-card wip">
         <span class="rank-num">2</span>
-        <div class="book-cover cov-ankom">
-          <span class="cover-code">MAT1311</span>
-          <span class="cover-title">Analisis Kompleks</span>
-          <span class="cover-footer">OKTALOKA</span>
+        <div class="cover-box">
+          <span class="cover-fallback-code">MAT1311</span>
+          <span class="cover-fallback-title">Analisis Kompleks</span>
+          <span class="cover-fallback-brand">OKTALOKA</span>
         </div>
-        <div class="book-meta">
-          <h2 class="book-title">Analisis Kompleks</h2>
-          <p class="book-author">xcotlynn • MAT1311</p>
-          <p class="book-desc">Lintasan (Contour), Integral Garis, Integral Fungsi Kompleks, dan Integral Fungsi Analitik.</p>
-          <div class="book-status-row">
-            <span class="badge-soon">Sedang Disusun</span>
+        <div class="book-info">
+          <span class="course-code">MAT1311</span>
+          <h3>Analisis Kompleks</h3>
+          <p>Lintasan (Contour), Integral Garis, Integral Fungsi Kompleks, dan Integral Fungsi Analitik.</p>
+          <div class="book-footer">
+            <span class="status-wip">Sedang Disusun</span>
           </div>
         </div>
       </div>
 
-      <!-- Item 3: Dalam Penyusunan -->
-      <div class="book-item is-wip">
+      <!-- 3. Proses Stokastik Dasar -->
+      <div class="book-card wip">
         <span class="rank-num">3</span>
-        <div class="book-cover cov-stok">
-          <span class="cover-code">MAT1351</span>
-          <span class="cover-title">Proses Stokastik Dasar</span>
-          <span class="cover-footer">OKTALOKA</span>
+        <div class="cover-box">
+          <span class="cover-fallback-code">MAT1351</span>
+          <span class="cover-fallback-title">Proses Stokastik Dasar</span>
+          <span class="cover-fallback-brand">OKTALOKA</span>
         </div>
-        <div class="book-meta">
-          <h2 class="book-title">Proses Stokastik Dasar</h2>
-          <p class="book-author">xcotlynn • MAT1351</p>
-          <p class="book-desc">Rantai Markov Kontinu, Persamaan Kolmogorov, Proses Bercabang, Proses Pembaruan & Regeneratif.</p>
-          <div class="book-status-row">
-            <span class="badge-soon">Sedang Disusun</span>
+        <div class="book-info">
+          <span class="course-code">MAT1351</span>
+          <h3>Proses Stokastik Dasar</h3>
+          <p>Rantai Markov Kontinu, Persamaan Kolmogorov, Proses Bercabang, Proses Pembaruan & Regeneratif.</p>
+          <div class="book-footer">
+            <span class="status-wip">Sedang Disusun</span>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="section-header" id="rencana-modul">
-      <div>
-        <h2 class="section-title">Rencana Modul Berikutnya</h2>
-        <p class="section-sub">Daftar topik lanjutan yang masuk antrean penulisan</p>
-      </div>
-    </div>
+    <div class="section-label">Rencana Modul Berikutnya</div>
 
     <div class="books-grid">
-      <!-- Item 4 -->
-      <div class="book-item is-wip">
+      <!-- 4. Pemodelan Matematika -->
+      <div class="book-card wip">
         <span class="rank-num">4</span>
-        <div class="book-cover cov-mod">
-          <span class="cover-code">MAT1353</span>
-          <span class="cover-title">Pemodelan Matematika</span>
-          <span class="cover-footer">OKTALOKA</span>
+        <div class="cover-box">
+          <span class="cover-fallback-code">MAT1353</span>
+          <span class="cover-fallback-title">Pemodelan Matematika</span>
+          <span class="cover-fallback-brand">OKTALOKA</span>
         </div>
-        <div class="book-meta">
-          <h2 class="book-title">Pemodelan Matematika</h2>
-          <p class="book-author">xcotlynn • MAT1353</p>
-          <p class="book-desc">Formulasi model deterministik dan dinamika sistem matematika.</p>
-          <div class="book-status-row">
-            <span class="badge-soon">Direncanakan</span>
+        <div class="book-info">
+          <span class="course-code">MAT1353</span>
+          <h3>Pemodelan Matematika</h3>
+          <p>Formulasi model deterministik dan dinamika sistem matematika.</p>
+          <div class="book-footer">
+            <span class="status-plan">Direncanakan</span>
           </div>
         </div>
       </div>
 
-      <!-- Item 5 -->
-      <div class="book-item is-wip">
+      <!-- 5. Pemrograman Tak Linear -->
+      <div class="book-card wip">
         <span class="rank-num">5</span>
-        <div class="book-cover cov-opt">
-          <span class="cover-code">MAT1331</span>
-          <span class="cover-title">Pemrograman Tak Linear</span>
-          <span class="cover-footer">OKTALOKA</span>
+        <div class="cover-box">
+          <span class="cover-fallback-code">MAT1331</span>
+          <span class="cover-fallback-title">Pemrograman Tak Linear</span>
+          <span class="cover-fallback-brand">OKTALOKA</span>
         </div>
-        <div class="book-meta">
-          <h2 class="book-title">Pemrograman Tak Linear</h2>
-          <p class="book-author">xcotlynn • MAT1331</p>
-          <p class="book-desc">Optimasi tanpa kendala, kondisi KKT, dan metode gradien.</p>
-          <div class="book-status-row">
-            <span class="badge-soon">Direncanakan</span>
+        <div class="book-info">
+          <span class="course-code">MAT1331</span>
+          <h3>Pemrograman Tak Linear</h3>
+          <p>Optimasi tanpa kendala, kondisi KKT, dan metode gradien.</p>
+          <div class="book-footer">
+            <span class="status-plan">Direncanakan</span>
           </div>
         </div>
       </div>
 
-      <!-- Item 6 -->
-      <div class="book-item is-wip">
+      <!-- 6. Statistika Matematika -->
+      <div class="book-card wip">
         <span class="rank-num">6</span>
-        <div class="book-cover cov-stat">
-          <span class="cover-code">MAT1351</span>
-          <span class="cover-title">Statistika Matematika</span>
-          <span class="cover-footer">OKTALOKA</span>
+        <div class="cover-box">
+          <span class="cover-fallback-code">MAT1351</span>
+          <span class="cover-fallback-title">Statistika Matematika</span>
+          <span class="cover-fallback-brand">OKTALOKA</span>
         </div>
-        <div class="book-meta">
-          <h2 class="book-title">Statistika Matematika</h2>
-          <p class="book-author">xcotlynn • MAT1351</p>
-          <p class="book-desc">Distribusi penarikan sampel, pendugaan parameter, dan pengujian hipotesis.</p>
-          <div class="book-status-row">
-            <span class="badge-soon">Direncanakan</span>
+        <div class="book-info">
+          <span class="course-code">MAT1351</span>
+          <h3>Statistika Matematika</h3>
+          <p>Distribusi penarikan sampel, pendugaan parameter, dan pengujian hipotesis.</p>
+          <div class="book-footer">
+            <span class="status-plan">Direncanakan</span>
           </div>
         </div>
       </div>
@@ -477,5 +450,31 @@
     <a href="https://www.linkedin.com/in/martinsihombing/" target="_blank" rel="noopener">LinkedIn</a>
   </footer>
 
+  <!-- Script otomatis merender halaman 1 PDF menjadi thumbnail cover -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+      document.querySelectorAll('.cover-box[data-pdf]').forEach(async (box) => {
+        const pdfUrl = box.getAttribute('data-pdf');
+        try {
+          const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+          const page = await pdf.getPage(1);
+          const viewport = page.getViewport({ scale: 0.6 });
+
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+
+          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+          box.appendChild(canvas);
+        } catch (err) {
+          // Jika PDF gagal dimuat, tampilan sampul fallback tetap muncul rapi
+        }
+      });
+    }
+  </script>
 </body>
 </html>
