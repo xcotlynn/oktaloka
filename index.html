@@ -179,6 +179,7 @@
       width: 1px;
       background: rgba(255, 255, 255, 0.08);
       pointer-events: none;
+      z-index: 2;
     }
 
     .cover-box canvas,
@@ -189,6 +190,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      z-index: 1;
     }
 
     .cover-fallback-code {
@@ -331,7 +333,7 @@
     <div class="section-label">Modul Utama</div>
 
     <div class="books-grid">
-      <!-- 1. Kalkulus II -->
+      <!-- 1. Kalkulus II (Rilis + Cover PDF) -->
       <a class="book-card" href="kalkulus-2.pdf" target="_blank">
         <span class="rank-num">1</span>
         <div class="cover-box" data-pdf="kalkulus-2.pdf">
@@ -349,10 +351,10 @@
         </div>
       </a>
 
-      <!-- 2. Analisis Kompleks -->
+      <!-- 2. Analisis Kompleks (Hanya Cover PDF, Belum Dirilis) -->
       <div class="book-card wip">
         <span class="rank-num">2</span>
-        <div class="cover-box">
+        <div class="cover-box" data-pdf="analisis-kompleks.pdf">
           <span class="cover-fallback-code">MAT1311</span>
           <span class="cover-fallback-title">Analisis Kompleks</span>
           <span class="cover-fallback-brand">OKTALOKA</span>
@@ -367,10 +369,10 @@
         </div>
       </div>
 
-      <!-- 3. Proses Stokastik Dasar -->
+      <!-- 3. Proses Stokastik Dasar (Hanya Cover PDF, Belum Dirilis) -->
       <div class="book-card wip">
         <span class="rank-num">3</span>
-        <div class="cover-box">
+        <div class="cover-box" data-pdf="proses-stokastik.pdf">
           <span class="cover-fallback-code">MAT1351</span>
           <span class="cover-fallback-title">Proses Stokastik Dasar</span>
           <span class="cover-fallback-brand">OKTALOKA</span>
