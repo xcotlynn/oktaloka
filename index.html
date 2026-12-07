@@ -654,19 +654,13 @@
       });
     }
 
-    // Pengiriman form tanpa pindah halaman (AJAX)
+// Pengiriman form tanpa pindah halaman (AJAX)
     const form = document.getElementById('feedbackForm');
     const statusText = document.getElementById('formStatus');
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const action = form.getAttribute('action');
-
-      if (action.includes('https://formspree.io/f/mgayvwbq')) {
-        statusText.textContent = 'Form siap! Hubungkan endpoint Formspree dulu di kode HTML agar pesan masuk ke emailmu.';
-        statusText.style.display = 'block';
-        return;
-      }
 
       const btn = form.querySelector('.btn-submit');
       btn.textContent = 'Mengirim...';
@@ -684,7 +678,8 @@
           statusText.textContent = 'Terima kasih! Masukan & request kamu sudah terkirim.';
           statusText.style.display = 'block';
         } else {
-          statusText.textContent = 'Gagal mengirim pesan. Coba lagi beberapa saat.';
+          const data = await res.json();
+          statusText.textContent = data.errors ? data.errors.map(err => err.message).join(', ') : 'Gagal mengirim pesan. Coba lagi beberapa saat.';
           statusText.style.display = 'block';
         }
       } catch (err) {
