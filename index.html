@@ -169,7 +169,6 @@
       padding: 10px 8px;
     }
 
-    /* Garis jilid buku di sisi kiri cover */
     .cover-box::after {
       content: "";
       position: absolute;
@@ -213,7 +212,6 @@
       color: var(--dusty-purple);
     }
 
-    /* Detail Teks di Sebelah Kanan Cover */
     .book-info {
       display: flex;
       flex-direction: column;
@@ -291,6 +289,140 @@
       border-radius: 6px;
     }
 
+    /* Kotak Form Saran, Kritik & Request Matkul */
+    .feedback-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-purple);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .feedback-intro h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .feedback-intro p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .feedback-hints {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .feedback-hints li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-hints span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--border-purple);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-white);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-group input::placeholder,
+    .field-group textarea::placeholder {
+      color: var(--text-dim);
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-glow);
+    }
+
+    .field-group textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    .btn-submit {
+      align-self: flex-start;
+      background-color: var(--gold);
+      color: #131216;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--gold-glow);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+
+    .form-status {
+      font-size: 0.84rem;
+      color: var(--gold);
+      margin: 0;
+      display: none;
+    }
+
     footer {
       text-align: center;
       margin-top: 56px;
@@ -312,10 +444,13 @@
 
     @media (max-width: 920px) {
       .books-grid { grid-template-columns: repeat(2, 1fr); }
+      .feedback-card { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
       .books-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .btn-submit { width: 100%; }
     }
   </style>
 </head>
@@ -333,7 +468,7 @@
     <div class="section-label">Modul Utama</div>
 
     <div class="books-grid">
-      <!-- 1. Kalkulus II (Rilis + Cover PDF) -->
+      <!-- 1. Kalkulus II -->
       <a class="book-card" href="kalkulus-2.pdf" target="_blank">
         <span class="rank-num">1</span>
         <div class="cover-box" data-pdf="kalkulus-2.pdf">
@@ -351,7 +486,7 @@
         </div>
       </a>
 
-      <!-- 2. Proses Stokastik Dasar (Rilis + Cover PDF) -->
+      <!-- 2. Proses Stokastik Dasar -->
       <a class="book-card" href="proses-stokastik.pdf" target="_blank">
         <span class="rank-num">2</span>
         <div class="cover-box" data-pdf="proses-stokastik.pdf">
@@ -369,7 +504,7 @@
         </div>
       </a>
 
-      <!-- 3. Analisis Kompleks (Hanya Cover PDF, Belum Dirilis) -->
+      <!-- 3. Analisis Kompleks -->
       <div class="book-card wip">
         <span class="rank-num">3</span>
         <div class="cover-box" data-pdf="analisis-kompleks.pdf">
@@ -445,6 +580,47 @@
         </div>
       </div>
     </div>
+
+    <!-- Bagian Saran, Kritik & Request Mata Kuliah -->
+    <div class="section-label">Kotak Masukan & Request Modul</div>
+
+    <div class="feedback-card">
+      <div class="feedback-intro">
+        <h3>Punya saran atau request mata kuliah?</h3>
+        <p>Bantu pengembangan <strong>Oktaloka</strong> dengan mengirimkan masukan, koreksi materi, atau usulan mata kuliah berikutnya yang ingin disusun.</p>
+        <ul class="feedback-hints">
+          <li><span class="dot"></span>Request mata kuliah & topik spesifik</li>
+          <li><span class="dot"></span>Saran tampilan atau struktur catatan</li>
+          <li><span class="dot"></span>Koreksi typo / salah hitung pada modul PDF</li>
+        </ul>
+      </div>
+
+      <form class="feedback-form" id="feedbackForm" action="GANTI_DENGAN_LINK_FORMSPREE_KAMU" method="POST">
+        <div class="form-row">
+          <div class="field-group">
+            <label for="senderName">Nama / Inisial (Opsional)</label>
+            <input type="text" id="senderName" name="nama" placeholder="Contoh: Budi / Anonim">
+          </div>
+
+          <div class="field-group">
+            <label for="feedbackType">Kategori Pesan</label>
+            <select id="feedbackType" name="kategori">
+              <option value="Request Mata Kuliah">Request Mata Kuliah Selanjutnya</option>
+              <option value="Saran & Kritik">Saran & Kritik Website / Modul</option>
+              <option value="Koreksi PDF">Lapor Typo / Koreksi Materi PDF</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="messageText">Detail Request / Saran & Kritik</label>
+          <textarea id="messageText" name="pesan" required placeholder="Tulis nama mata kuliah (misal: Aljabar Linear Elementer, Persamaan Diferensial) atau saran dan kritikmu di sini..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Kirim Masukan →</button>
+        <p class="form-status" id="formStatus">Terima kasih! Masukanmu sudah terkirim.</p>
+      </form>
+    </div>
   </main>
 
   <footer>
@@ -477,6 +653,48 @@
         }
       });
     }
+
+    // Pengiriman form tanpa pindah halaman (AJAX)
+    const form = document.getElementById('feedbackForm');
+    const statusText = document.getElementById('formStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const action = form.getAttribute('action');
+
+      if (action.includes('GANTI_DENGAN_LINK_FORMSPREE_KAMU')) {
+        statusText.textContent = 'Form siap! Hubungkan endpoint Formspree dulu di kode HTML agar pesan masuk ke emailmu.';
+        statusText.style.display = 'block';
+        return;
+      }
+
+      const btn = form.querySelector('.btn-submit');
+      btn.textContent = 'Mengirim...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          form.reset();
+          statusText.textContent = 'Terima kasih! Masukan & request kamu sudah terkirim.';
+          statusText.style.display = 'block';
+        } else {
+          statusText.textContent = 'Gagal mengirim pesan. Coba lagi beberapa saat.';
+          statusText.style.display = 'block';
+        }
+      } catch (err) {
+        statusText.textContent = 'Terjadi gangguan jaringan. Periksa koneksimu.';
+        statusText.style.display = 'block';
+      } finally {
+        btn.textContent = 'Kirim Masukan →';
+        btn.disabled = false;
+      }
+    });
   </script>
 </body>
 </html>
