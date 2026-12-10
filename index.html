@@ -313,7 +313,7 @@
       background-color: var(--bg-card);
       border: 1px solid var(--border-purple);
       border-radius: 20px;
-      max-width: 680px;
+      max-width: 700px;
       width: 100%;
       padding: 26px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 32px rgba(155, 126, 168, 0.12);
@@ -334,13 +334,24 @@
 
     .modal-title {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--text-white);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .modal-title span {
+    .modal-title .code-tag {
       color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .modal-title .divider {
+      color: var(--border-purple);
+      font-weight: 400;
     }
 
     .modal-close-icon {
@@ -406,32 +417,35 @@
       flex-direction: column;
     }
 
-    .modal-desc {
-      margin: 0 0 14px;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
     .modal-list-heading {
-      margin: 0 0 10px;
-      font-size: 0.9rem;
+      margin: 0 0 12px;
+      font-size: 0.85rem;
       font-weight: 700;
-      color: var(--text-white);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dusty-purple);
     }
 
-    .modal-syllabus {
+    .modal-toc {
+      list-style: none;
       margin: 0 0 22px;
-      padding-left: 20px;
+      padding: 0;
       color: var(--text-white);
       font-size: 0.88rem;
-      line-height: 1.55;
+      line-height: 1.45;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
-    .modal-syllabus li::marker {
+    .modal-toc li {
+      padding: 7px 12px;
+      background-color: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(56, 46, 64, 0.7);
+      border-radius: 8px;
+    }
+
+    .modal-toc li strong.toc-prefix {
       color: var(--gold);
       font-weight: 700;
     }
@@ -843,9 +857,8 @@
       <div class="modal-body">
         <div class="modal-cover" id="modalCover"></div>
         <div class="modal-details">
-          <p class="modal-desc" id="modalDesc"></p>
-          <h4 class="modal-list-heading">Daftar Isi / Materi Pembelajaran:</h4>
-          <ol class="modal-syllabus" id="modalSyllabus"></ol>
+          <h4 class="modal-list-heading">Daftar Isi</h4>
+          <ul class="modal-toc" id="modalToc"></ul>
           <div class="modal-actions" id="modalActions"></div>
         </div>
       </div>
@@ -855,20 +868,21 @@
   <!-- Script PDF Cover & Pop-up Modal & AJAX Form -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
-    // Data lengkap isi tiap modul untuk ditampilkan di pop-up
+    // Data daftar isi tiap modul sesuai struktur pertemuan pada PDF
     const MODULES_DATA = {
       'kalkulus-2': {
         code: 'MAT1352',
         title: 'Kalkulus II',
         pdf: 'kalkulus-2.pdf',
         status: 'ready',
-        desc: 'Modul ini membahas geometri analitik bidang dan ruang, sistem koordinat non-Kartesius, serta kalkulus fungsi vektor di dimensi tiga.',
-        topics: [
-          'Irisan Kerucut (Parabola, Elips, dan Hiperbola)',
-          'Kurva Parametrik dan Kalkulus pada Persamaan Parameter',
-          'Sistem Koordinat Polar & Luas Daerah dalam Koordinat Polar',
-          'Vektor dan Geometri Analitik di Ruang Dimensi Tiga',
-          'Sistem Koordinat Silinder dan Koordinat Bola'
+        toc: [
+          'Pertemuan 9: Irisan Kerucut',
+          'Pertemuan 10: Keesentrikan dan Irisan Kerucut yang Digeser',
+          'Pertemuan 11: Kurva Parametrik',
+          'Pertemuan 12: Koordinat Polar',
+          'Pertemuan 13: Garis Singgung dan Luas pada Koordinat Polar',
+          'Pertemuan 14: Dimensi Tiga',
+          'Pertemuan 15: Sistem Koordinat Silinder dan Bola'
         ]
       },
       'proses-stokastik': {
@@ -876,14 +890,13 @@
         title: 'Proses Stokastik Dasar',
         pdf: 'proses-stokastik.pdf',
         status: 'ready',
-        desc: 'Modul ini membahas konsep dasar proses stokastik yang sering digunakan dalam pemodelan matematika dan statistika lanjutan.',
-        topics: [
-          'Rantai Markov Waktu Diskrit (Discrete-Time Markov Chains)',
-          'Rantai Markov Waktu Kontinu (Continuous-Time Markov Chains) & Proses Poisson',
-          'Persamaan Kolmogorov (Maju & Mundur)',
-          'Proses Bercabang (Branching Processes)',
-          'Proses Pembaruan (Renewal Processes) & Regeneratif',
-          'Aplikasi Proses Stokastik dalam Kehidupan Nyata'
+        toc: [
+          'Pertemuan 9: Rantai Markov Kontinu',
+          'Pertemuan 10: Persamaan Diferensial Kolmogorov dan Limit Peluang',
+          'Pertemuan 11: Proses Bercabang',
+          'Pertemuan 12: Proses Pembaruan',
+          'Pertemuan 13: Teori Limit pada Proses Pembaruan',
+          'Pertemuan 14: Proses Pembaruan Berhadiah dan Proses Regeneratif'
         ]
       },
       'analisis-kompleks': {
@@ -891,14 +904,15 @@
         title: 'Analisis Kompleks',
         pdf: null,
         status: 'Sedang Disusun',
-        desc: 'Modul ini membahas perluasan konsep kalkulus ke dalam bidang bilangan kompleks beserta sifat-sifat fungsi analitik dan integral lintasan.',
-        topics: [
-          'Aljabar dan Geometri Bilangan Kompleks',
-          'Fungsi Kompleks, Limit, Kekontinuan, dan Turunan (Persamaan Cauchy-Riemann)',
-          'Fungsi Elementer Kompleks (Eksponensial, Trigonometri, Logaritma)',
-          'Lintasan (Contour) dan Integral Garis Kompleks',
-          'Teorema Integral Cauchy & Rumus Integral Cauchy',
-          'Deret Laurent dan Teorema Residu'
+        toc: [
+          'Pertemuan 8: Lintasan dan Integral Garis',
+          'Pertemuan 9: Integral Kompleks dan Integral Fungsi Analitik',
+          'Pertemuan 10: Teorema Annulus dan Integral Cauchy',
+          'Pertemuan 11: Barisan dan Deret Bilangan Kompleks',
+          'Pertemuan 12: Deret Pangkat dan Deret Pangkat sebagai Fungsi Analitik',
+          'Pertemuan 13: Fungsi Analitik sebagai Deret Pangkat',
+          'Pertemuan 14: Deret Laurent dan Teori Residu',
+          'Kumpulan Soal: Soal & Pembahasan UAS Analisis Kompleks 2025/2026'
         ]
       },
       'statistika-matematika': {
@@ -906,13 +920,13 @@
         title: 'Statistika Matematika',
         pdf: 'statistika-matematika.pdf',
         status: 'ready',
-        desc: 'Modul ini membahas landasan teoritis inferensi statistika mulai dari distribusi sampel hingga metode estimasi dan pengujian hipotesis.',
-        topics: [
-          'Distribusi Penarikan Sampel (Sampling Distributions) & Teorema Limit Pusat',
-          'Sifat-sifat Penduga Titik (Tak Bias, Efisien, Konsisten, Cukup)',
-          'Metode Pendugaan Parameter (Metode Momen & Maximum Likelihood)',
-          'Selang Kepercayaan (Confidence Intervals)',
-          'Pengujian Hipotesis & Lemma Neyman-Pearson'
+        toc: [
+          'Pertemuan 9: Kecukupan: Statistik Cukup',
+          'Pertemuan 10: Kecukupan: Kelengkapan, Kekhasan, dan Kelas Eksponen',
+          'Pertemuan 11: Pendugaan Bayes',
+          'Pertemuan 12: Pengujian Hipotesis',
+          'Pertemuan 13: Uji Selalu Paling Kuasa dan Uji Rasio Kemungkinan',
+          'Pertemuan 14: Uji Rasio Peluang Bersekuens'
         ]
       },
       'pemodelan-matematika': {
@@ -920,8 +934,7 @@
         title: 'Pemodelan Matematika',
         pdf: null,
         status: 'Direncanakan',
-        desc: 'Modul ini membahas penyusunan formulasi matematis dari fenomena nyata serta analisis kestabilan dinamika sistem.',
-        topics: [
+        toc: [
           'Tahapan Konstruksi Model Matematika & Analisis Dimensional',
           'Model Pertumbuhan Populasi & Sistem Dinamik Kontinu',
           'Analisis Titik Ekuilibrium dan Kestabilan Linear',
@@ -934,8 +947,7 @@
         title: 'Pemrograman Tak Linear',
         pdf: null,
         status: 'Direncanakan',
-        desc: 'Modul ini membahas teori dan algoritma optimasi untuk fungsi objektif maupun kendala yang bersifat non-linear.',
-        topics: [
+        toc: [
           'Himpunan Konveks dan Fungsi Konveks',
           'Optimasi Tanpa Kendala (Metode Gradien & Newton)',
           'Optimasi Berkendala Kesamaan (Pengali Lagrange)',
@@ -973,8 +985,7 @@
     const modal = document.getElementById('moduleModal');
     const modalTitle = document.getElementById('modalTitle');
     const modalCover = document.getElementById('modalCover');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalSyllabus = document.getElementById('modalSyllabus');
+    const modalToc = document.getElementById('modalToc');
     const modalActions = document.getElementById('modalActions');
     const modalCloseX = document.getElementById('modalCloseX');
 
@@ -983,8 +994,8 @@
       const data = MODULES_DATA[key];
       if (!data) return;
 
-      modalTitle.innerHTML = `<span>${data.code}</span> — ${data.title}`;
-      modalDesc.textContent = data.desc;
+      // Format judul: Kode Mata Kuliah | Nama Mata Kuliah
+      modalTitle.innerHTML = `<span class="code-tag">${data.code}</span> <span class="divider">|</span> <span>${data.title}</span>`;
 
       // Salin tampilan cover dari kartu (baik canvas PDF maupun sampul fallback)
       modalCover.innerHTML = '';
@@ -1000,12 +1011,19 @@
         modalCover.innerHTML = sourceCover.innerHTML;
       }
 
-      // Isi daftar bab / materi
-      modalSyllabus.innerHTML = '';
-      data.topics.forEach((topic) => {
+      // Isi teks daftar isi dengan penebalan pada label "Pertemuan X:"
+      modalToc.innerHTML = '';
+      data.toc.forEach((item) => {
         const li = document.createElement('li');
-        li.textContent = topic;
-        modalSyllabus.appendChild(li);
+        const colonIdx = item.indexOf(':');
+        if (colonIdx !== -1) {
+          const prefix = item.slice(0, colonIdx + 1);
+          const rest = item.slice(colonIdx + 1);
+          li.innerHTML = `<strong class="toc-prefix">${prefix}</strong>${rest}`;
+        } else {
+          li.textContent = item;
+        }
+        modalToc.appendChild(li);
       });
 
       // Tombol aksi di bagian bawah modal
