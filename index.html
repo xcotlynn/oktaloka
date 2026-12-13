@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oktaloka — Modul Belajar Matematika oleh xcotlynn</title>
-  <link rel="icon" href="logo.png" type="image/png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oktaloka — Kumpulan Modul Belajar & Catatan Kuliah</title>
+  <!-- PDF.js untuk merender halaman pertama PDF sebagai cover buku otomatis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --bg-charcoal: #131216;
-      --bg-card: #1c1a21;
-      --bg-card-hover: #24212b;
-      --bg-card-muted: #17161b;
-      --dusty-purple: #9b7ea8;
-      --dusty-purple-dim: rgba(155, 126, 168, 0.14);
+      --bg-card: #1b1822;
+      --bg-card-hover: #231f2d;
+      --bg-card-muted: #16141c;
       --border-purple: #382e40;
-      --text-white: #f5f3f7;
-      --text-muted: #b0a6b8;
-      --text-dim: #797082;
-      --gold: #d4af37;
-      --gold-hover: #e3c14d;
-      --gold-glow: rgba(212, 175, 55, 0.22);
+      --dusty-purple: #9b7ea8;
+      --dusty-purple-dim: rgba(155, 126, 168, 0.12);
+      --gold: #f5b727;
+      --gold-hover: #ffca4b;
+      --gold-glow: rgba(245, 183, 39, 0.18);
+      --text-white: #f8fafc;
+      --text-muted: #a199ad;
+      --text-dim: #6e667a;
     }
 
     * { box-sizing: border-box; }
@@ -38,7 +39,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 48px;
+      margin-bottom: 32px;
     }
 
     .logo-wrap {
@@ -55,6 +56,7 @@
       width: 72px;
       height: 72px;
       display: block;
+      object-fit: contain;
     }
 
     h1 {
@@ -65,9 +67,7 @@
       color: var(--text-white);
     }
 
-    h1 span {
-      color: var(--gold);
-    }
+    h1 span { color: var(--gold); }
 
     .subtitle {
       color: var(--text-muted);
@@ -94,13 +94,82 @@
       border-radius: 999px;
     }
 
+    /* Toolbar Search & Filter */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 0 28px;
+      padding: 14px 16px;
+      background: rgba(27, 24, 34, 0.75);
+      border: 1px solid var(--border-purple);
+      border-radius: 16px;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-purple);
+      background: var(--bg-charcoal);
+      color: var(--text-white);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-purple);
+      background: var(--bg-charcoal);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--dusty-purple);
+      color: var(--text-white);
+    }
+
+    .pill-btn.active {
+      background: var(--gold);
+      color: #131216;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
     .section-label {
       font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--dusty-purple);
-      margin: 40px 0 16px;
+      margin: 36px 0 16px;
     }
 
     /* Grid 3 Kolom ala Google Play Books */
@@ -111,6 +180,7 @@
     }
 
     .book-card {
+      position: relative;
       background-color: var(--bg-card);
       border: 1px solid var(--border-purple);
       border-radius: 16px;
@@ -140,6 +210,37 @@
       transform: translateY(-2px);
       border-color: var(--dusty-purple);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Tombol Bookmark */
+    .bookmark-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-purple);
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+      transition: all 0.15s ease;
+    }
+
+    .bookmark-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .bookmark-btn.saved {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #131216;
     }
 
     .rank-num {
@@ -218,6 +319,7 @@
       min-width: 0;
       flex: 1;
       height: 118px;
+      padding-right: 22px;
     }
 
     .course-code {
@@ -303,7 +405,7 @@
       background-color: var(--bg-card);
       border: 1px solid var(--border-purple);
       border-radius: 20px;
-      max-width: 700px;
+      max-width: 740px;
       width: 100%;
       padding: 26px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 32px rgba(155, 126, 168, 0.12);
@@ -444,6 +546,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
+      flex-wrap: wrap;
       gap: 10px;
       margin-top: auto;
     }
@@ -463,6 +566,24 @@
     .btn-modal-pdf:hover {
       background-color: var(--gold-hover);
       transform: translateY(-1px);
+    }
+
+    .btn-modal-preview {
+      background-color: var(--dusty-purple-dim);
+      color: var(--text-white);
+      border: 1px solid var(--dusty-purple);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .btn-modal-preview:hover {
+      background-color: rgba(155, 126, 168, 0.22);
+      border-color: var(--gold);
     }
 
     .btn-modal-disabled {
@@ -494,6 +615,36 @@
       border-color: var(--dusty-purple);
     }
 
+    /* Area Pratinjau PDF di dalam Modal */
+    .pdf-preview-wrap {
+      display: none;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-purple);
+    }
+
+    .pdf-preview-wrap.active {
+      display: block;
+    }
+
+    .pdf-preview-wrap iframe {
+      width: 100%;
+      height: 440px;
+      border: 1px solid var(--border-purple);
+      border-radius: 12px;
+      background: #1a1820;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      background: var(--bg-card-muted);
+      border: 1px dashed var(--border-purple);
+      border-radius: 16px;
+      margin-top: 12px;
+    }
+
     footer {
       text-align: center;
       margin-top: 56px;
@@ -509,9 +660,7 @@
       font-weight: 600;
     }
 
-    footer a:hover {
-      text-decoration: underline;
-    }
+    footer a:hover { text-decoration: underline; }
 
     @media (max-width: 920px) {
       .books-grid { grid-template-columns: repeat(2, 1fr); }
@@ -522,362 +671,385 @@
       .modal-body { grid-template-columns: 1fr; }
       .modal-cover { width: 130px; height: 186px; margin: 0 auto; }
       .modal-actions { justify-content: stretch; flex-direction: column; }
-      .btn-modal-pdf, .btn-modal-close, .btn-modal-disabled { width: 100%; text-align: center; }
+      .btn-modal-pdf, .btn-modal-preview, .btn-modal-close, .btn-modal-disabled {
+        width: 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
+
   <header>
     <div class="logo-wrap">
       <img src="logo.png" alt="Logo Oktaloka">
     </div>
-    <h1>Oktaloka<span>.</span></h1>
+    <h1>Oktaloka <span>.</span></h1>
     <p class="subtitle">Kumpulan Modul Belajar & Catatan Kuliah oleh <strong>xcotlynn</strong></p>
-    <div class="badge-count">4 Rilis</div>
+    <div class="badge-count" id="releaseBadge">4 Rilis</div>
   </header>
 
-  <main>
+  <!-- Fitur Baru: Pencarian & Filter Cepat -->
+  <div class="toolbar">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Cari kode matkul, judul, atau topik (misal: Markov, Integral)...">
+    </div>
+    <div class="filter-pills">
+      <button class="pill-btn active" data-filter="all">Semua</button>
+      <button class="pill-btn" data-filter="ready">Tersedia</button>
+      <button class="pill-btn" data-filter="wip">Direncanakan</button>
+      <button class="pill-btn" data-filter="saved">★ Tersimpan</button>
+    </div>
+  </div>
+
+  <div id="mainSectionWrap">
     <div class="section-label">Modul Utama</div>
+    <div class="books-grid" id="readyGrid"></div>
+  </div>
 
-    <div class="books-grid">
-      <!-- 1. Kalkulus II -->
-      <div class="book-card" data-module="kalkulus-2">
-        <span class="rank-num">1</span>
-        <div class="cover-box" data-pdf="kalkulus-2.pdf">
-          <span class="cover-fallback-code">MAT1352</span>
-          <span class="cover-fallback-title">Kalkulus II</span>
-          <span class="cover-fallback-brand">OKTALOKA</span>
-        </div>
-        <div class="book-info">
-          <span class="course-code">MAT1352</span>
-          <h3>Kalkulus II</h3>
-          <p>Irisan Kerucut, Kurva Parametrik, Koordinat Polar, Dimensi Tiga, Koordinat Silinder & Bola.</p>
-          <div class="book-footer">
-            <span class="status-ready">Lihat Detail →</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Proses Stokastik Dasar -->
-      <div class="book-card" data-module="proses-stokastik">
-        <span class="rank-num">2</span>
-        <div class="cover-box" data-pdf="proses-stokastik.pdf">
-          <span class="cover-fallback-code">MAT1351</span>
-          <span class="cover-fallback-title">Proses Stokastik Dasar</span>
-          <span class="cover-fallback-brand">OKTALOKA</span>
-        </div>
-        <div class="book-info">
-          <span class="course-code">MAT1351</span>
-          <h3>Proses Stokastik Dasar</h3>
-          <p>Rantai Markov Kontinu, Persamaan Kolmogorov, Proses Bercabang, Proses Pembaruan & Regeneratif.</p>
-          <div class="book-footer">
-            <span class="status-ready">Lihat Detail →</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Analisis Kompleks -->
-      <div class="book-card" data-module="analisis-kompleks">
-        <span class="rank-num">3</span>
-        <div class="cover-box" data-pdf="analisis-kompleks.pdf">
-          <span class="cover-fallback-code">MAT1311</span>
-          <span class="cover-fallback-title">Analisis Kompleks</span>
-          <span class="cover-fallback-brand">OKTALOKA</span>
-        </div>
-        <div class="book-info">
-          <span class="course-code">MAT1311</span>
-          <h3>Analisis Kompleks</h3>
-          <p>Lintasan (Contour), Integral Garis, Integral Fungsi Kompleks, dan Integral Fungsi Analitik.</p>
-          <div class="book-footer">
-            <span class="status-ready">Lihat Detail →</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. Statistika Matematika -->
-      <div class="book-card" data-module="statistika-matematika">
-        <span class="rank-num">4</span>
-        <div class="cover-box" data-pdf="statistika-matematika.pdf">
-          <span class="cover-fallback-code">MAT1351</span>
-          <span class="cover-fallback-title">Statistika Matematika</span>
-          <span class="cover-fallback-brand">OKTALOKA</span>
-        </div>
-        <div class="book-info">
-          <span class="course-code">MAT1351</span>
-          <h3>Statistika Matematika</h3>
-          <p>Distribusi penarikan sampel, pendugaan parameter, dan pengujian hipotesis.</p>
-          <div class="book-footer">
-            <span class="status-ready">Lihat Detail →</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
+  <div id="wipSectionWrap">
     <div class="section-label">Rencana Modul Berikutnya</div>
+    <div class="books-grid" id="wipGrid"></div>
+  </div>
 
-    <div class="books-grid">
-      <!-- 5. Pemodelan Matematika -->
-      <div class="book-card wip" data-module="pemodelan-matematika">
-        <span class="rank-num">5</span>
-        <div class="cover-box">
-          <span class="cover-fallback-code">MAT1353</span>
-          <span class="cover-fallback-title">Pemodelan Matematika</span>
-          <span class="cover-fallback-brand">OKTALOKA</span>
-        </div>
-        <div class="book-info">
-          <span class="course-code">MAT1353</span>
-          <h3>Pemodelan Matematika</h3>
-          <p>Formulasi model deterministik dan dinamika sistem matematika.</p>
-          <div class="book-footer">
-            <span class="status-plan">Direncanakan</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. Pemrograman Tak Linear -->
-      <div class="book-card wip" data-module="pemrograman-tak-linear">
-        <span class="rank-num">6</span>
-        <div class="cover-box">
-          <span class="cover-fallback-code">MAT1331</span>
-          <span class="cover-fallback-title">Pemrograman Tak Linear</span>
-          <span class="cover-fallback-brand">OKTALOKA</span>
-        </div>
-        <div class="book-info">
-          <span class="course-code">MAT1331</span>
-          <h3>Pemrograman Tak Linear</h3>
-          <p>Optimasi tanpa kendala, kondisi KKT, dan metode gradien.</p>
-          <div class="book-footer">
-            <span class="status-plan">Direncanakan</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-<footer>
-    © 2026 <strong>Oktaloka</strong> by xcotlynn •
-    <a href="https://www.linkedin.com/in/martinsihombing/" target="_blank" rel="noopener">LinkedIn</a>
-  </footer>
+  <div class="empty-msg" id="emptyState" style="display: none;">
+    Tidak ada modul yang cocok dengan kata kunci atau filter yang dipilih.
+  </div>
 
   <!-- Pop-up Modal Detail Modul -->
-  <div class="modal-backdrop" id="moduleModal" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="moduleModal">
+    <div class="modal-box">
       <div class="modal-header">
-        <h2 class="modal-title" id="modalTitle"></h2>
-        <button type="button" class="modal-close-icon" id="modalCloseX" aria-label="Tutup">×</button>
+        <h2 class="modal-title">
+          <span class="code-tag" id="modalCode"></span>
+          <span class="divider">|</span>
+          <span id="modalName"></span>
+        </h2>
+        <button class="modal-close-icon" id="modalCloseTop" title="Tutup (Esc)">✕</button>
       </div>
+
       <div class="modal-body">
-        <div class="modal-cover" id="modalCover"></div>
+        <div class="modal-cover" id="modalCoverBox"></div>
         <div class="modal-details">
-          <h4 class="modal-list-heading">Daftar Isi</h4>
+          <h4 class="modal-list-heading">Cakupan Materi</h4>
           <ul class="modal-toc" id="modalToc"></ul>
           <div class="modal-actions" id="modalActions"></div>
         </div>
       </div>
+
+      <!-- Pratinjau PDF Langsung di Browser -->
+      <div class="pdf-preview-wrap" id="pdfPreviewWrap">
+        <iframe id="pdfIframe" src=""></iframe>
+      </div>
     </div>
   </div>
 
-  <!-- Script PDF Cover & Pop-up Modal -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-    const MODULES_DATA = {
-      'kalkulus-2': {
-        code: 'MAT1352',
-        title: 'Kalkulus II',
-        pdf: 'kalkulus-2.pdf',
-        status: 'ready',
-        toc: [
-          'Pertemuan 9: Irisan Kerucut',
-          'Pertemuan 10: Keesentrikan dan Irisan Kerucut yang Digeser',
-          'Pertemuan 11: Kurva Parametrik',
-          'Pertemuan 12: Koordinat Polar',
-          'Pertemuan 13: Garis Singgung dan Luas pada Koordinat Polar',
-          'Pertemuan 14: Dimensi Tiga',
-          'Pertemuan 15: Sistem Koordinat Silinder dan Bola'
-        ]
-      },
-      'proses-stokastik': {
-        code: 'MAT1351',
-        title: 'Proses Stokastik Dasar',
-        pdf: 'proses-stokastik.pdf',
-        status: 'ready',
-        toc: [
-          'Pertemuan 9: Rantai Markov Kontinu',
-          'Pertemuan 10: Persamaan Diferensial Kolmogorov dan Limit Peluang',
-          'Pertemuan 11: Proses Bercabang',
-          'Pertemuan 12: Proses Pembaruan',
-          'Pertemuan 13: Teori Limit pada Proses Pembaruan',
-          'Pertemuan 14: Proses Pembaruan Berhadiah dan Proses Regeneratif'
-        ]
-      },
-      'analisis-kompleks': {
-        code: 'MAT1311',
-        title: 'Analisis Kompleks',
-        pdf: 'analisis-kompleks.pdf',
-        status: 'ready',
-        toc: [
-          'Pertemuan 8: Lintasan dan Integral Garis',
-          'Pertemuan 9: Integral Kompleks dan Integral Fungsi Analitik',
-          'Pertemuan 10: Teorema Annulus dan Integral Cauchy',
-          'Pertemuan 11: Barisan dan Deret Bilangan Kompleks',
-          'Pertemuan 12: Deret Pangkat dan Deret Pangkat sebagai Fungsi Analitik',
-          'Pertemuan 13: Fungsi Analitik sebagai Deret Pangkat',
-          'Pertemuan 14: Deret Laurent dan Teori Residu',
-          'Kumpulan Soal: Soal & Pembahasan UAS Analisis Kompleks 2025/2026'
-        ]
-      },
-      'statistika-matematika': {
-        code: 'MAT1351',
-        title: 'Statistika Matematika',
-        pdf: 'statistika-matematika.pdf',
-        status: 'ready',
-        toc: [
-          'Pertemuan 9: Kecukupan: Statistik Cukup',
-          'Pertemuan 10: Kecukupan: Kelengkapan, Kekhasan, dan Kelas Eksponen',
-          'Pertemuan 11: Pendugaan Bayes',
-          'Pertemuan 12: Pengujian Hipotesis',
-          'Pertemuan 13: Uji Selalu Paling Kuasa dan Uji Rasio Kemungkinan',
-          'Pertemuan 14: Uji Rasio Peluang Bersekuens'
-        ]
-      },
-      'pemodelan-matematika': {
-        code: 'MAT1353',
-        title: 'Pemodelan Matematika',
-        pdf: null,
-        status: 'Direncanakan',
-        toc: [
-          'Tahapan Konstruksi Model Matematika & Analisis Dimensional',
-          'Model Pertumbuhan Populasi & Sistem Dinamik Kontinu',
-          'Analisis Titik Ekuilibrium dan Kestabilan Linear',
-          'Model Kompartemen Epidemiologi (SIR / SEIR)',
-          'Simulasi Numerik dan Validasi Model'
-        ]
-      },
-      'pemrograman-tak-linear': {
-        code: 'MAT1331',
-        title: 'Pemrograman Tak Linear',
-        pdf: null,
-        status: 'Direncanakan',
-        toc: [
-          'Himpunan Konveks dan Fungsi Konveks',
-          'Optimasi Tanpa Kendala (Metode Gradien & Newton)',
-          'Optimasi Berkendala Kesamaan (Pengali Lagrange)',
-          'Kondisi Optimalitas Karush-Kuhn-Tucker (KKT)',
-          'Algoritma Pemrograman Kuadratik dan Metode Penalti'
-        ]
-      }
-    };
+  <footer>
+    Disusun dengan XeLaTeX • <a href="https://github.com/xcotlynn/oktaloka" target="_blank">GitHub @xcotlynn</a>
+  </footer>
 
-    // Render halaman 1 PDF menjadi thumbnail cover
+  <script>
+    // Konfigurasi PDF.js worker
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
 
-      document.querySelectorAll('.cover-box[data-pdf]').forEach(async (box) => {
-        const pdfUrl = box.getAttribute('data-pdf');
-        try {
+    // =========================================================================
+    // DATA MODUL OKTALOKA (File PDF merujuk langsung ke file di root GitHub)
+    // =========================================================================
+    const modules = [
+      {
+        id: "kalkulus-2",
+        rank: 1,
+        code: "MAT1352",
+        title: "Kalkulus II",
+        summary: "Irisan Kerucut, Kurva Parametrik, Koordinat Polar, Dimensi Tiga, Koordinat Silinder & Bola.",
+        pdf: "kalkulus-2.pdf",
+        status: "ready",
+        toc: [
+          "Bab 1: Irisan Kerucut & Kurva Parametrik",
+          "Bab 2: Sistem Koordinat Polar",
+          "Bab 3: Vektor & Geometri Ruang Dimensi Tiga",
+          "Bab 4: Koordinat Silinder dan Bola"
+        ]
+      },
+      {
+        id: "proses-stokastik",
+        rank: 2,
+        code: "MAT1351",
+        title: "Proses Stokastik Dasar",
+        summary: "Rantai Markov Kontinu, Persamaan Kolmogorov, Proses Bercabang, Proses Pembaruan & Regeneratif.",
+        pdf: "proses-stokastik.pdf",
+        status: "ready",
+        toc: [
+          "Bab 1: Rantai Markov Waktu Kontinu",
+          "Bab 2: Persamaan Diferensial Kolmogorov",
+          "Bab 3: Proses Bercabang (Branching Processes)",
+          "Bab 4: Proses Pembaruan & Regeneratif"
+        ]
+      },
+      {
+        id: "analisis-kompleks",
+        rank: 3,
+        code: "MAT1311",
+        title: "Analisis Kompleks",
+        summary: "Lintasan (Contour), Integral Garis, Integral Fungsi Kompleks, dan Integral Fungsi Analitik.",
+        pdf: "analisis-kompleks.pdf",
+        status: "ready",
+        toc: [
+          "Bab 1: Lintasan (Contour) & Integral Garis",
+          "Bab 2: Integral Fungsi Kompleks",
+          "Bab 3: Teorema Cauchy-Goursat & Integral Fungsi Analitik"
+        ]
+      },
+      {
+        id: "statistika-matematika",
+        rank: 4,
+        code: "MAT1351",
+        title: "Statistika Matematika",
+        summary: "Distribusi penarikan sampel, pendugaan parameter, dan pengujian hipotesis.",
+        pdf: "statistika-matematika.pdf",
+        status: "ready",
+        toc: [
+          "Bab 1: Distribusi Penarikan Sampel",
+          "Bab 2: Metode Pendugaan Parameter",
+          "Bab 3: Sifat-Sifat Penduga & Pengujian Hipotesis"
+        ]
+      },
+      {
+        id: "pemodelan-matematika",
+        rank: 5,
+        code: "MAT1353",
+        title: "Pemodelan Matematika",
+        summary: "Formulasi model deterministik dan dinamika sistem matematika.",
+        pdf: null,
+        status: "wip",
+        toc: [
+          "Rencana 1: Formulasi Model Deterministik",
+          "Rencana 2: Analisis Kestabilan & Dinamika Sistem"
+        ]
+      },
+      {
+        id: "pemrograman-tak-linear",
+        rank: 6,
+        code: "MAT1331",
+        title: "Pemrograman Tak Linear",
+        summary: "Optimasi tanpa kendala, kondisi KKT, dan metode gradien.",
+        pdf: null,
+        status: "wip",
+        toc: [
+          "Rencana 1: Optimasi Tanpa Kendala & Metode Gradien",
+          "Rencana 2: Kondisi Karush-Kuhn-Tucker (KKT)"
+        ]
+      }
+    ];
+
+    let currentFilter = "all";
+    let savedIds = JSON.parse(localStorage.getItem("oktaloka_saved")) || [];
+
+    const readyGrid = document.getElementById("readyGrid");
+    const wipGrid = document.getElementById("wipGrid");
+    const mainSectionWrap = document.getElementById("mainSectionWrap");
+    const wipSectionWrap = document.getElementById("wipSectionWrap");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const releaseBadge = document.getElementById("releaseBadge");
+
+    // Cache canvas cover PDF agar tidak render ulang terus-menerus saat mengetik di search
+    const renderedCovers = {};
+
+    async function renderPdfThumb(pdfUrl, containerEl, widthScale = 180) {
+      if (!window.pdfjsLib || !pdfUrl) return;
+      try {
+        if (!renderedCovers[pdfUrl]) {
           const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
           const page = await pdf.getPage(1);
-          const viewport = page.getViewport({ scale: 0.8 });
+          const unscaledViewport = page.getViewport({ scale: 1 });
+          const scale = widthScale / unscaledViewport.width;
+          const viewport = page.getViewport({ scale });
 
-          const canvas = document.createElement('canvas');
-          const ctx = canvas.getContext('2d');
+          const canvas = document.createElement("canvas");
           canvas.width = viewport.width;
           canvas.height = viewport.height;
-
-          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-          box.appendChild(canvas);
-        } catch (err) {
-          // Sampul fallback tetap tampil jika PDF belum tersedia
+          const ctx = canvas.getContext("2d");
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          renderedCovers[pdfUrl] = canvas.toDataURL("image/jpeg", 0.85);
         }
-      });
+        const img = document.createElement("img");
+        img.src = renderedCovers[pdfUrl];
+        img.className = "cover-img";
+        containerEl.appendChild(img);
+      } catch (err) {
+        // Jika gagal memuat PDF, otomatis tetap menampilkan fallback cover elegan
+      }
     }
 
-    // Logika Pop-up Modal
-    const modal = document.getElementById('moduleModal');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalCover = document.getElementById('modalCover');
-    const modalToc = document.getElementById('modalToc');
-    const modalActions = document.getElementById('modalActions');
-    const modalCloseX = document.getElementById('modalCloseX');
-
-    function openModuleModal(card) {
-      const key = card.getAttribute('data-module');
-      const data = MODULES_DATA[key];
-      if (!data) return;
-
-      modalTitle.innerHTML = `<span class="code-tag">${data.code}</span> <span class="divider">|</span> <span>${data.title}</span>`;
-
-      modalCover.innerHTML = '';
-      const sourceCover = card.querySelector('.cover-box');
-      const sourceCanvas = sourceCover.querySelector('canvas');
-
-      if (sourceCanvas) {
-        const img = document.createElement('img');
-        img.src = sourceCanvas.toDataURL('image/png');
-        img.alt = `Cover ${data.title}`;
-        modalCover.appendChild(img);
+    function toggleBookmark(e, id) {
+      e.stopPropagation();
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(item => item !== id);
       } else {
-        modalCover.innerHTML = sourceCover.innerHTML;
+        savedIds.push(id);
+      }
+      localStorage.setItem("oktaloka_saved", JSON.stringify(savedIds));
+      renderAll();
+    }
+
+    function createCardElement(mod) {
+      const isSaved = savedIds.includes(mod.id);
+      const isWip = mod.status === "wip";
+
+      const card = document.createElement("div");
+      card.className = `book-card ${isWip ? "wip" : ""}`;
+      card.innerHTML = `
+        <button class="bookmark-btn ${isSaved ? "saved" : ""}" title="${isSaved ? "Hapus dari tersimpan" : "Simpan modul"}">
+          ${isSaved ? "★" : "☆"}
+        </button>
+        <span class="rank-num">${mod.rank}</span>
+        <div class="cover-box">
+          <span class="cover-fallback-code">${mod.code}</span>
+          <span class="cover-fallback-title">${mod.title}</span>
+          <span class="cover-fallback-brand">OKTALOKA</span>
+        </div>
+        <div class="book-info">
+          <span class="course-code">${mod.code}</span>
+          <h3>${mod.title}</h3>
+          <p>${mod.summary}</p>
+          <div class="book-footer">
+            ${isWip
+              ? `<span class="status-plan">Direncanakan</span>`
+              : `<span class="status-ready">Lihat Detail →</span>`
+            }
+          </div>
+        </div>
+      `;
+
+      if (mod.pdf) {
+        renderPdfThumb(mod.pdf, card.querySelector(".cover-box"));
       }
 
-      modalToc.innerHTML = '';
-      data.toc.forEach((item) => {
-        const li = document.createElement('li');
-        const colonIdx = item.indexOf(':');
-        if (colonIdx !== -1) {
-          const prefix = item.slice(0, colonIdx + 1);
-          const rest = item.slice(colonIdx + 1);
-          li.innerHTML = `<strong class="toc-prefix">${prefix}</strong>${rest}`;
-        } else {
-          li.textContent = item;
-        }
-        modalToc.appendChild(li);
+      card.querySelector(".bookmark-btn").addEventListener("click", (e) => toggleBookmark(e, mod.id));
+      card.addEventListener("click", () => openModal(mod));
+      return card;
+    }
+
+    function renderAll() {
+      const q = searchInput.value.toLowerCase().trim();
+      const readyCount = modules.filter(m => m.status === "ready").length;
+      releaseBadge.textContent = `${readyCount} Rilis`;
+
+      const filtered = modules.filter(mod => {
+        const matchFilter =
+          currentFilter === "all" ||
+          (currentFilter === "saved" && savedIds.includes(mod.id)) ||
+          mod.status === currentFilter;
+
+        const haystack = `${mod.code} ${mod.title} ${mod.summary} ${mod.toc.join(" ")}`.toLowerCase();
+        return matchFilter && haystack.includes(q);
       });
 
-      modalActions.innerHTML = '';
-      if (data.status === 'ready' && data.pdf) {
-        const openBtn = document.createElement('a');
-        openBtn.href = data.pdf;
-        openBtn.target = '_blank';
-        openBtn.className = 'btn-modal-pdf';
-        openBtn.textContent = 'Buka PDF Lengkap →';
-        modalActions.appendChild(openBtn);
-      } else {
-        const statusBtn = document.createElement('span');
-        statusBtn.className = 'btn-modal-disabled';
-        statusBtn.textContent = `Status: ${data.status}`;
-        modalActions.appendChild(statusBtn);
+      const readyItems = filtered.filter(m => m.status === "ready");
+      const wipItems = filtered.filter(m => m.status === "wip");
+
+      readyGrid.innerHTML = "";
+      wipGrid.innerHTML = "";
+
+      readyItems.forEach(m => readyGrid.appendChild(createCardElement(m)));
+      wipItems.forEach(m => wipGrid.appendChild(createCardElement(m)));
+
+      mainSectionWrap.style.display = readyItems.length ? "block" : "none";
+      wipSectionWrap.style.display = wipItems.length ? "block" : "none";
+      emptyState.style.display = filtered.length === 0 ? "block" : "none";
+    }
+
+    // Modal Logic
+    const modal = document.getElementById("moduleModal");
+    const modalCode = document.getElementById("modalCode");
+    const modalName = document.getElementById("modalName");
+    const modalCoverBox = document.getElementById("modalCoverBox");
+    const modalToc = document.getElementById("modalToc");
+    const modalActions = document.getElementById("modalActions");
+    const pdfPreviewWrap = document.getElementById("pdfPreviewWrap");
+    const pdfIframe = document.getElementById("pdfIframe");
+
+    function openModal(mod) {
+      modalCode.textContent = mod.code;
+      modalName.textContent = mod.title;
+
+      modalCoverBox.innerHTML = `
+        <span class="cover-fallback-code">${mod.code}</span>
+        <span class="cover-fallback-title">${mod.title}</span>
+        <span class="cover-fallback-brand">OKTALOKA</span>
+      `;
+      if (mod.pdf) {
+        renderPdfThumb(mod.pdf, modalCoverBox, 320);
       }
 
-      const closeBtn = document.createElement('button');
-      closeBtn.type = 'button';
-      closeBtn.className = 'btn-modal-close';
-      closeBtn.textContent = 'Tutup';
-      closeBtn.addEventListener('click', closeModuleModal);
-      modalActions.appendChild(closeBtn);
+      modalToc.innerHTML = mod.toc.map(item => {
+        const parts = item.split(":");
+        if (parts.length > 1) {
+          return `<li><strong class="toc-prefix">${parts[0]}:</strong>${parts.slice(1).join(":")}</li>`;
+        }
+        return `<li>${item}</li>`;
+      }).join("");
 
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
+      // Reset PDF preview
+      pdfPreviewWrap.classList.remove("active");
+      pdfIframe.src = "";
+
+      if (mod.pdf) {
+        modalActions.innerHTML = `
+          <button class="btn-modal-preview" id="btnTogglePreview">👁 Baca Pratinjau</button>
+          <a href="${mod.pdf}" target="_blank" class="btn-modal-pdf">Buka / Unduh PDF ↗</a>
+          <button class="btn-modal-close" id="btnCloseBottom">Tutup</button>
+        `;
+        document.getElementById("btnTogglePreview").addEventListener("click", (e) => {
+          const isOpen = pdfPreviewWrap.classList.toggle("active");
+          if (isOpen) {
+            pdfIframe.src = mod.pdf;
+            e.target.textContent = "✕ Tutup Pratinjau";
+          } else {
+            pdfIframe.src = "";
+            e.target.textContent = "👁 Baca Pratinjau";
+          }
+        });
+      } else {
+        modalActions.innerHTML = `
+          <span class="btn-modal-disabled">Sedang Disusun</span>
+          <button class="btn-modal-close" id="btnCloseBottom">Tutup</button>
+        `;
+      }
+
+      document.getElementById("btnCloseBottom").addEventListener("click", closeModal);
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
     }
 
-    function closeModuleModal() {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+      pdfIframe.src = "";
     }
 
-    document.querySelectorAll('.book-card[data-module]').forEach((card) => {
-      card.addEventListener('click', () => openModuleModal(card));
+    document.getElementById("modalCloseTop").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
     });
 
-    modalCloseX.addEventListener('click', closeModuleModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModuleModal();
+    searchInput.addEventListener("input", renderAll);
+    document.querySelectorAll(".pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderAll();
+      });
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) closeModuleModal();
-    });
+
+    renderAll();
   </script>
 </body>
 </html>
